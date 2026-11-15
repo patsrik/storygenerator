@@ -1,0 +1,46 @@
+Epic 1: Narrative & Prompt Generation (The LLM Layer)
+Description: Build the system that takes basic user inputs and generates a structured, cohesive story along with highly specific prompts for the image generator.
+
+Story 1.1: Define the structured JSON schema for story generation
+
+Description: As a developer, I need to define a strict JSON schema that the LLM must output, containing the story title, page-by-page narrative text, and page-by-page image generation prompts.
+
+Acceptance Criteria:
+
+JSON schema is defined and documented.
+
+Schema supports dynamic page counts (e.g., 10 to 15 pages).
+
+LLM API calls strictly enforce this schema using function calling or structured outputs.
+
+Story 1.2: Engineer the core story generation prompt
+
+Description: As a developer, I need to craft an LLM prompt that writes engaging, age-appropriate narratives that incorporate specific variables.
+
+Acceptance Criteria:
+
+Prompt successfully ingests variables: child's name, age, gender, setting, and a specific moral.
+
+Run test payloads generating distinct stories (e.g., testing one payload optimized for an 8-year-old boy learning focus, and another for a 3-year-old girl).
+
+Pacing is appropriate for a picture book (1-3 sentences per page).
+
+Story 1.3: Engineer the image prompt generation system
+
+Description: As a developer, I need the LLM to write highly descriptive, consistent image prompts for each page of the story to ensure visual continuity.
+
+Acceptance Criteria:
+
+The LLM generates an overarching "Character Design" prompt to be used as a seed or reference.
+
+Each page's image prompt includes the character reference and consistent art style keywords.
+
+Story 1.4: Implement Gemini API Integration
+
+Description: As a developer, I need to execute the generated prompts against the Google Gemini API to produce the final populated JSON structure required for the image generation pipeline.
+
+Acceptance Criteria:
+
+Integrate the official Google GenAI Go SDK.
+Create an execution function that takes StoryParams and returns a populated schema.Story struct.
+API call strictly enforces the JSON schema defined in Story 1.1.

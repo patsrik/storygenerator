@@ -1,0 +1,34 @@
+Epic 2: Image Generation Pipeline
+Description: Automate the fetching and processing of illustrations based on the LLM's generated prompts.
+
+Story 2.1: Integrate the Image Generation API
+
+Description: As a system, I need to send the generated image prompts to an API (like Midjourney via PiAPI, or DALL-E 3) and retrieve the high-resolution image URLs.
+
+Acceptance Criteria:
+
+API authentication is secured via environment variables.
+
+System successfully requests an image and downloads the resulting file to local/cloud storage.
+
+Timeouts and rate limits are handled gracefully.
+
+Story 2.2: Implement strict negative prompting and artifact removal
+
+Description: As a system, I need to guarantee that the generated illustrations are completely clean and professional, free from AI artifacts.
+
+Acceptance Criteria:
+
+Negative prompts are heavily optimized to prevent the generation of any text, gibberish letters, or speech bubbles within the illustrations.
+
+Images are programmatically cropped or processed to guarantee no shady white watermarks or platform logos appear in the final corners of the images intended for the book.
+
+Story 2.3: Build an asynchronous image fetching queue
+
+Description: As a system, I need to process 10-15 images concurrently without timing out the application or hitting API rate limits.
+
+Acceptance Criteria:
+
+Implement a worker/queue mechanism to fire off all image requests.
+
+System awaits all promises and maps the downloaded images back to the correct JSON page index.
